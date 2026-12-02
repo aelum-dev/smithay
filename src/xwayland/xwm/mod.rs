@@ -1077,6 +1077,16 @@ impl X11Wm {
         self.servertime_counter.is_some()
     }
 
+    /// The X11 client connection this window manager drives.
+    ///
+    /// Exposed so a compositor can perform window-manager operations that
+    /// smithay does not wrap — for example dismissing an override-redirect
+    /// popup, which has no managed-window API. Prefer the wrapped methods
+    /// (raise_window, set_xsettings, …) wherever one exists.
+    pub fn connection(&self) -> &Arc<RustConnection> {
+        &self.conn
+    }
+
     /// Raises a window in the internal X11 state
     ///
     /// Needs to be called to match raising of windows inside the compositor to keep the stacking order
